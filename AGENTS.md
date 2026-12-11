@@ -1,29 +1,15 @@
-# Repository working agreement
+# Spiders：按站点解决问题，不用请求量证明采集能力
 
-## Scope and working method
+这是多个独立的 Python 采集示例，不是一个统一服务。先确定当次要改善的是页面发现、字段解析、去重，还是结果交付；在授权内可以换解析器、重划 pipeline 或放弃无效的旧做法。不同方案用相同页面和预期结果比较，不以抓得快、改动少或恰好有一条输出作为完成标准。
 
-Follow the current task's explicit scope and acceptance criteria within platform permissions. Preserve business, security, data, economic and release contracts; read applicable nested `AGENTS.md` before editing. Historical plans are context, not authority. Analysis-only and approval-before-edit tasks remain read-only until authorized.
+## 从一个页面追到一条记录
 
-Resolve mutable branch/SHA/PR/check facts from GitHub and inspect unknown local changes. Resume matching work. Read only relevant project/recovery notes, diffs and affected files; expand for uncertainty or impact and reuse unchanged context. Skills provide methods, not extra authorization, approval or stopping gates. Respect platform requirements without adding repeated confirmations, mandatory full workflows or ceremonial announcements. Prefer existing implementation/dependencies and the smallest sufficient change; plan material decisions, batch related edits, and parallelize only independent work with one writer per shared file, branch, runtime or evidence identity.
+- 按 [README](README.md) 找到实际子项目。`qiubai/` 用 Scrapy 和 MongoDB，`kongjie/` 用 requests/BeautifulSoup 和 Redis 去重，`flhhkkSpider/` 含 Selenium 和 MySQL。核对目标目录自己的 spider、item、pipeline 或单文件脚本。相同规则收敛到一个维护点；不同站点的主键、字段含义和输出不要硬拼成一套框架。
+- 结果缺失时，区分请求未成功、页面合法但无结果、布局变化、重复记录和写入失败。结构变了应修正识别规则并更新所有实际调用方，而不是捕获所有异常后跳过，或写死“第几个标签”。调整过滤、重试和并发时说明会挡住什么错误，也用正常实例检验误拒。限流退避、权限拒绝和解析失败不是同一回事。
+- 默认用经过授权且去除个人信息的短 HTML 夹具，把源页面、解析、去重和落库分别核对，再按改动验证连接处。需要比较性能时对同一份本地页面测耗时、内存与写入次数，不要反复访问在线站点。确需外部采集时遵守站点访问规则、配额和任务授权；不要借代理规避访问限制，也不把真实用户图片、Cookie、数据库凭据、抓取全集或大日志入库。
 
-## Testing and verification
+## 交付
 
-- Use risk-based, minimum sufficient verification based on changed behavior and real call paths. Do not enforce Superpowers TDD or fresh-verification-per-message workflows. Tests may precede or follow implementation; never delete working code solely because it preceded a test. For defects, prefer a minimal reproduction and necessary regression coverage; reuse existing tests and avoid redundant or brittle implementation-detail assertions.
-- Start with failing cases and directly affected checks. Expand only for concrete cross-module risk, uncertain impact or explicit applicable acceptance. Neither each small edit nor each final delivery automatically requires all tools, the full suite or a complete backtest matrix. Batch related fixes; run expensive/full validation on a stable candidate only when impact or the delivery contract requires it.
-- Reuse results while covered behavior/code, tests, dependencies, configuration, data and relevant environment remain equivalent; invalidate only affected evidence. Messages, handoffs, commits, pushes or new SHAs alone do not require reruns. Record the actual tested source and reuse scope; never present old CI results as a new HEAD's status. Actual required checks and explicit exact-revision acceptance still apply.
-- Behavior-neutral documentation/comments need only relevant format, link, command or documentation-contract checks. Instruction edits also need ambiguity, duplication, conflict, authorization and completion-boundary review, not unrelated economic reruns. Executable configuration, generated inputs and parsed documentation are not automatically behavior-neutral. Money, order, risk, security or persistent-data changes need affected invariants and necessary integration/replay checks.
-- Review the task diff once; repeat focused review after material changes. Reuse existing tests/logs, not a new verification framework. Report verified, reused, unrun and failed items with scope; a partial pass is not full acceptance. Never fabricate evidence, hide failures, weaken safety/data-integrity checks or frozen thresholds/fixtures, or bypass required reviews/checks and branch protection.
+维护说明要区分“离线页面解析正确”和“某日期实际在线可用”，注明样本来源、版本与必要边界；新增的停用或回退路径给出可观察原因。紧急止血后跟进根因，不把临时分支复制到每个 spider。没有项目级统一测试入口不代表不能验证，优先选择能区分对错的目标子项目检查，明确要求完整验收时如实完成。
 
-## Execution, Git and delivery
-
-Continue safe authorized work without repeated requests to continue. Read to resolve factual ambiguity; ask only for a necessary decision that cannot be resolved safely. Authorization does not imply spending, live trading, credential/permission changes, irreversible actions, unrelated writes or scheduled-task changes.
-
-Resume the matching branch/PR; new work uses a feature branch unless a direct default-branch update is explicitly authorized. Preserve any PR-only policy. Save coherent milestones, push authorized changes and verify remote SHA. Keep mutable recovery state in the existing PR, not permanent instructions; no empty bootstrap commits or routine process files/Issues are required. Without explicit authorization, do not reset, clean, rebase, force-push, rewrite history, delete branches/worktrees, discard unknown work or overwrite unrelated changes. Never commit secrets.
-
-Diagnose failed checks/candidates and continue with evidence-supported corrections or bounded alternatives within scope and budget, preserving failures. Do not repeat trials that add no information; continue independent work past local blockers. Finish when applicable acceptance and actual required checks are satisfied, without marginal optimization afterward. A checkpoint or PR alone is not completion. If no safe authorized action remains, preserve recoverable progress and report completed, failed, blocked and unverified items; do not promise background completion.
-
-## Git/GitHub transfer and preservation
-
-Inspect object identities, sizes and outgoing paths first; select necessary files and reuse unchanged references rather than whole working directories. Prefer authorized native Git or file-aware programmatic transfer; when unavailable, use the authorized connector without extracting credentials or repeating a confirmed-failed transport. Keep large bodies, complete Base64, huge JSON, archives and full logs out of model/tool text and arguments. Chunking followed by one giant request is not a solution. Prefer file-to-file, selective/range reads and bounded excerpts; string-only connectors use small recoverable batches.
-
-Required large originals still need preservation. Use supported resumable/deterministic multipart transport when necessary, recording order, offsets, raw/encoded lengths and hashes; verify byte-for-byte reconstruction and expected Git/LFS object identity where applicable. Separate blobs are not append operations; summaries/hashes are not backups. Keep large transfers bounded and serial, reuse a concise local/remote identity and status ledger, and inspect state after interruption before retrying. Verify final local bytes and remote tree/commit/ref or storage manifest, not merely a created blob. Report unpreserved originals and temporary-runtime loss risk while continuing independent work; never rewrite historical evidence.
+保留无关工作与既有归属。原生 Git 身份仅在本仓库设置，不代签、不强推、不改写共享历史；明确授权后才直推 `master`，授权合并则验收后合并并核对远端 SHA。仓库更新不等于获准在线采集、写外部数据库、发布或运行 Actions；release 需要的流程按相应授权执行。
